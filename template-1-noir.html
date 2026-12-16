@@ -255,7 +255,7 @@
       <button data-f="Screen">Screen</button>
       <button data-f="Stage">Stage</button>
       <button data-f="Audio">Radio &amp; Ident</button>
-      <button data-f="Director">Director</button>
+      <button data-f="Director">Directing</button>
     </div>
     <div id="list"></div>
     <div class="gallery-foot">
@@ -313,10 +313,10 @@
 
 <script>
 const credits=[
-  ["—","That Face","Stage","Director","Polly Stenham","","Director"],
   ["2026","Ludwig","Television","Young Danny Sloane","Stella Corradi","Big Talk Studios / BBC","Screen",1],
   ["2026","Condensation","Short Film","Jordan (Lead)","Joshua Val Martin","IAP:MCR","Screen",1],
   ["2026","Four Feet Eleven Inches","Short Film","Drug Buyer","Elliot Morris","Lost In Salford Productions","Screen"],
+  ["2025","That Face","Stage","Director","Polly Stenham","","Director"],
   ["2025","A Year Apart","Short Film","Man at Pub","Elliot Morris","Sapient Films","Screen"],
   ["2025","By the Seaside","Short Film","Harry","Jack Stephenson","UCLan","Screen"],
   ["2025","Crap Chat","Radio","Benjie","Henry Liston","UCLan","Audio"],
@@ -343,7 +343,7 @@ function render(f){
   more.textContent=expanded?'Show fewer ↑':`View all ${all.length} credits ↓`;
   more.setAttribute('aria-expanded',expanded);
   list.innerHTML=rows.map(c=>`<div class="credit${c[7]?' feature':''}"><span class="yr">${c[0]}</span><span class="t">${c[1]}<small>${c[2]}</small></span><span class="r">${c[3]}</span><span class="d">${c[6]==='Director'?'By ':'Dir. '}${c[4]}</span><span class="c">${c[5]}</span></div>`).join('');
-  count.textContent=all.length+' credits';
+  count.textContent=all.length+(all.length===1?' credit':' credits');
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
 }
 document.getElementById('tabs').addEventListener('click',e=>{if(e.target.dataset.f)render(e.target.dataset.f)});
