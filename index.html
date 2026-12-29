@@ -232,6 +232,11 @@ function watchImages(root){root.querySelectorAll('.frame img').forEach(i=>{const
   .lede{font-family:var(--serif);font-size:clamp(26px,2.8vw,40px);line-height:1.25;margin-bottom:32px}
   .lede em{color:var(--accent)}
   .body p{margin-bottom:18px;color:#d6d8cd;max-width:62ch}
+  .accents{margin-top:24px;border:1px solid var(--line)}
+  .accents h3{padding:10px 16px 11px;border-bottom:1px solid var(--line);background:rgba(239,236,226,.05);font:500 21px/1.2 var(--serif);color:var(--ink)}
+  .accents ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:14px 16px 16px}
+  .accents li{border:1px solid var(--line);padding:7px 12px;font-size:13px;line-height:1.35;color:var(--ink)}
+  @media (max-width:600px){.accents h3{padding:8px 11px 9px;font-size:19px}.accents ul{gap:6px;padding:11px}.accents li{padding:6px 9px;font-size:12px}}
   .training{margin-top:36px;width:100%;border-collapse:collapse;border:1px solid var(--line);font-size:14px;line-height:1.35;text-align:left}
   .training caption{padding:10px 16px 11px;border:1px solid var(--line);border-bottom:0;background:rgba(239,236,226,.05);font:500 21px/1.2 var(--serif);color:var(--ink);text-align:left}
   .training thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -313,7 +318,7 @@ function watchImages(root){root.querySelectorAll('.frame img').forEach(i=>{const
   html.loading{--serif:"Cormorant Garamond","Serif Space",Georgia,serif;--sans:"Manrope","Sans Space",system-ui,sans-serif}
   :root{--sk:#232926}
   .loading:not(.sized) body{visibility:hidden}
-  .loading :is(.mono,nav ul a,.burger,h1,h2,h3,p,.label,.scroll-cue,.back,.hero-meta span,.training caption,.training :is(th,td),.credit>span:not(.t),.credit .t span,.credit small,.tabs button,.picks button:not(.hold),.voice,.marquee div,footer span){color:transparent!important;text-decoration:line-through .72em var(--sk)}
+  .loading :is(.mono,nav ul a,.burger,h1,h2,h3,p,.label,.scroll-cue,.back,.hero-meta span,.training caption,.training :is(th,td),.accents li,.credit>span:not(.t),.credit .t span,.credit small,.tabs button,.picks button:not(.hold),.voice,.marquee div,footer span){color:transparent!important;text-decoration:line-through .72em var(--sk)}
   .loading :is(h1,h2){text-decoration-thickness:.5em}
   .loading :is(em,b){color:transparent!important}
   .loading .btn{background:var(--sk)!important;border-color:var(--sk)!important;color:transparent!important}
@@ -321,7 +326,7 @@ function watchImages(root){root.querySelectorAll('.frame img').forEach(i=>{const
   .loading .say p:not(.on){text-decoration:none!important}
   .loading .hold{opacity:.3}
   .loading :is(.btn,.play) svg{opacity:0}
-  .arrive :is(.mono,nav ul a,.burger,h1,h2,h3,p,.label,.scroll-cue,.back,.hero-meta span,.training caption,.training :is(th,td),.credit>span:not(.t),.credit .t span,.credit small,.tabs button,.picks button:not(.hold),.voice,.marquee div,footer span){text-decoration:line-through .72em transparent;animation:arrive .5s ease}
+  .arrive :is(.mono,nav ul a,.burger,h1,h2,h3,p,.label,.scroll-cue,.back,.hero-meta span,.training caption,.training :is(th,td),.accents li,.credit>span:not(.t),.credit .t span,.credit small,.tabs button,.picks button:not(.hold),.voice,.marquee div,footer span){text-decoration:line-through .72em transparent;animation:arrive .5s ease}
   .arrive :is(h1,h2){text-decoration-thickness:.5em}
   .arrive :is(em,b){animation:arrive .5s ease}
   .arrive .btn{animation:arrive-btn .5s ease}
@@ -433,9 +438,9 @@ Promise.all(['400 1em "Serif Space"','italic 400 1em "Serif Space"','300 1em "Sa
         <p class="label">© Tom Barker</p>
       </div>
       <div class="body">
-        <p class="lede rv">Actor based in Greater Manchester, recently seen as <em>Young Danny Sloane</em> in the BBC's <em>Ludwig</em>.</p>
-        <p class="rv">Reiss played the lead in the short film <em>Condensation</em>, which premiered at the SCENE Film Festival at HOME. He co-founded the theatre company <em>Theatre On Draught</em>, which debuted its first play, <em>The Divine Move</em>, at the Greater Manchester Fringe and continues to make new work.</p>
-        <p class="rv">He trained in acting at the University of Lancashire and completed the National Youth Theatre's summer course this year. Away from acting, Reiss is writing and developing original music.</p>
+        <p class="lede rv">Actor based in Greater Manchester, recently seen as <em>Young Danny Sloane</em> in series 2 of the BBC's <em>Ludwig</em>.</p>
+        <p class="rv">Reiss appears in the short film <em>Talk To You Later</em>, which will be showing at multiple film festivals in 2027, and has filmed several more short films in recent months. He co-founded the theatre company <em>Theatre On Draught</em>, which debuted its first play, <em>The Divine Move</em>, at the Greater Manchester Fringe and is continuing to create new work.</p>
+        <p class="rv">He completed the National Youth Theatre's summer course this year. Outside acting, Reiss is writing and developing original music.</p>
 
         <table class="training rv">
           <caption>Training</caption>
@@ -446,6 +451,13 @@ Promise.all(['400 1em "Serif Space"','italic 400 1em "Serif Space"','300 1em "Sa
             <tr><td>2014 – 18</td><th scope="row">Carney Academy</th><td>Acting, Singing &amp; Dancing</td></tr>
           </tbody>
         </table>
+
+        <div class="accents rv">
+          <h3>Accents &amp; Dialects</h3>
+          <ul>
+            <li>Standard English</li><li>RP</li><li>Sheffield</li><li>Yorkshire</li><li>Black Country</li><li>Northern Irish</li><li>Standard American</li><li>New England</li><li>Southern American</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -504,8 +516,11 @@ Promise.all(['400 1em "Serif Space"','italic 400 1em "Serif Space"','300 1em "Sa
 <script>
 const credits=[
   ["2026","Ludwig","Television","Young Danny Sloane","Stella Corradi","Big Talk Studios / BBC","Screen",1],
+  ["2026","Talk To You Later","Short Film","Adam","Georgia Oakes","Polar Bear Productions","Screen",1],
   ["2026","Condensation","Short Film","Jordan (Lead)","Joshua Val Martin","IAP:MCR","Screen",1],
   ["2026","Four Feet Eleven Inches","Short Film","Drug Buyer","Elliot Morris","Lost In Salford Productions","Screen"],
+  ["2026","Paper Thin Hotel","Short Film","Thomas","Joseph Ingham","—","Screen"],
+  ["2026","Blackout","Film School","Dom","Colby Allen","—","Screen"],
   ["2025","That Face","Stage","Director","Polly Stenham","","Director"],
   ["2025","A Year Apart","Short Film","Man at Pub","Elliot Morris","Sapient Films","Screen"],
   ["2025","By the Seaside","Short Film","Harry","Jack Stephenson","UCLan","Screen"],
